@@ -1,0 +1,42 @@
+prometheus:                        # Prometheus config
+  prometheusSpec:
+    retention: 7d                  # keep metrics 7 days
+    scrapeInterval: 30s            # check targets every 30 seconds
+    resources:                     # resource requests/limits (fit RPis)
+      requests: { cpu: "100m", memory: "300Mi" }
+      limits:   { cpu: "500m", memory: "800Mi" }
+    storageSpec:                   # Persistent storage (PVC auto-created)
+      volumeClaimTemplate:
+        spec:
+          storageClassName: local-path
+          accessModes: ["ReadWriteOnce"]
+          resources:
+            requests: { storage: 8Gi }
+
+grafana:                           # Grafana config
+  adminUser: admin
+  adminPassword: Galloran@1234       # login password
+  resources:                       # smaller footprint for RPi
+    requests: { cpu: "50m", memory: "150Mi" }
+    limits:   { cpu: "300m", memory: "400Mi" }
+  service:                         # internal service
+    type: ClusterIP
+    port: 80
+  ingress:                         # Ingress = HTTP entrypoint via Traefik
+    enabled: true
+    annotations:
+      traefik.ingress.kubernetes.io/router.entrypoints: web
+    hosts:
+      - grafana.bidetking.ddns.net # your DNS host for Grafana
+
+kube-state-metrics:                # tiny helper that exports K8s info
+  resources:
+    requests: { cpu: "50m", memory: "100Mi" }
+    limits:   { cpu: "200m", memory: "200Mi" }
+
+alertmanager:                      # handles alerts (keep small)
+  alertmanagerSpec:
+    resources:
+      requests: { cpu: "25m", memory: "64Mi" }
+      limits:   { cpu: "200m", memory: "256Mi" }
+

@@ -1,0 +1,34 @@
+# OS
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.log
+
+# Virtual envs & local outputs
+.venv/
+venv/
+env/
+myenv/
+downloads/
+*.mp3
+
+# Editor & tooling
+.vscode/
+.idea/
+*.swp
+
+# Keys & secrets (local lab keys)
+*.key
+*.pem
+*private*
+*secret*
+*.kube/config
+secrets*.yaml
+
+# Archives & vendor blobs
+*.tar.gz
+etcd-*/
+.env
